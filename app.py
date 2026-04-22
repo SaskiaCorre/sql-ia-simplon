@@ -8,3 +8,13 @@ figure = px.pie(données, values='qte', names='region', title='quantité vendue 
 figure.write_html('ventes-par-region.html')
 
 print('ventes-par-région.html généré avec succès !')
+
+figure1 = px.pie(données, values='qte', names='produit', title='quantité vendue par produit')
+figure1.write_html('ventes-par-produit.html')
+print('ventes-par-produit.html généré avec succès !')
+
+données['ca'] = données['prix'] * données['qte']
+ca_produit = données.groupby("produit")["ca"].sum().reset_index()
+figure2 = px.pie(ca_produit, values='ca', names='produit', title='CA par produit')
+figure2.write_html('ca-par-produit.html')
+print('ca-par-produit.html généré avec succès !')
